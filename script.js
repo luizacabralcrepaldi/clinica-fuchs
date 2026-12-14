@@ -53,35 +53,72 @@ if (menuButton && nav) {
 
 
 /* =========================================
-   CARROSSEL DE ESPECIALIDADES
+   CARROSSEL AUTOMÁTICO DE ESPECIALIDADES
 ========================================= */
 
 const specialtiesTrack = document.getElementById("specialties-track");
-const specialtiesPrev = document.getElementById("specialties-prev");
-const specialtiesNext = document.getElementById("specialties-next");
 
-if (specialtiesTrack && specialtiesPrev && specialtiesNext) {
+if (specialtiesTrack) {
+    let autoplayInterval;
+    let isPaused = false;
 
-  const scrollCarousel = (direction) => {
-    const card = specialtiesTrack.querySelector(".specialty-card");
+    const getScrollAmount = () => {
+        const card = specialtiesTrack.querySelector(".specialty-card");
+        if (!card) return 0;
 
-    if (!card) return;
+        const styles = window.getComputedStyle(specialtiesTrack);
+        const gap = parseFloat(styles.columnGap) || 18;
 
-    const styles = window.getComputedStyle(specialtiesTrack);
-    const gap = parseFloat(styles.columnGap) || 18;
+        return card.getBoundingClientRect().width + gap;
+    };
 
-    specialtiesTrack.scrollBy({
-      left: direction * (card.getBoundingClientRect().width + gap),
-      behavior: "smooth"
+    const moveCarousel = () => {
+        if (isPaused) return;
+
+        const amount = getScrollAmount();
+        if (!amount) return;
+
+        const maxScroll =
+            specialtiesTrack.scrollWidth - specialtiesTrack.clientWidth;
+
+        if (specialtiesTrack.scrollLeft >= maxScroll - 5) {
+            specialtiesTrack.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+        } else {
+            specialtiesTrack.scrollBy({
+                left: amount,
+                behavior: "smooth"
+            });
+        }
+    };
+
+    const startAutoplay = () => {
+        clearInterval(autoplayInterval);
+
+        autoplayInterval = setInterval(moveCarousel, 3500);
+    };
+
+    const stopAutoplay = () => {
+        clearInterval(autoplayInterval);
+    };
+
+    specialtiesTrack.addEventListener("mouseenter", () => {
+        isPaused = true;
+        stopAutoplay();
     });
-  };
 
-  specialtiesNext.addEventListener("click", () => {
-    scrollCarousel(1);
-  });
+    specialtiesTrack.addEventListener("mouseleave", () => {
+        isPaused = false;
+        startAutoplay();
+    });
 
-  specialtiesPrev.addEventListener("click", () => {
-    scrollCarousel(-1);
-  });
+    specialtiesTrack.addEventListener("touchstart", stopAutoplay);
 
+    specialtiesTrack.addEventListener("touchend", () => {
+        startAutoplay();
+    });
+
+    startAutoplay();
 }

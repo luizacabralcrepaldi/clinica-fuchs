@@ -896,3 +896,52 @@ h2 {
         flex-basis: 85% !important;
     }
 }
+
+
+/* =========================================
+   AJUSTES DO CARROSSEL DE ESPECIALIDADES
+========================================= */
+
+#especialidades {
+    padding-left: clamp(24px, 6vw, 96px);
+    padding-right: clamp(24px, 6vw, 96px);
+}
+
+#especialidades .specialties-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    padding: 20px 0 30px;
+}
+
+#especialidades .specialties-track::-webkit-scrollbar {
+    display: none;
+}
+
+#especialidades .specialty-card {
+    flex: 0 0 calc((100% - 36px) / 3) !important;
+    scroll-snap-align: start;
+}
+
+/* Remove as setas */
+#especialidades .specialties-controls {
+    display: none !important;
+}
+
+/* Tablet */
+@media (max-width: 900px) {
+    #especialidades .specialty-card {
+        flex-basis: calc((100% - 18px) / 2) !important;
+    }
+}
+
+/* Celular */
+@media (max-width: 600px) {
+    #especialidades .specialty-card {
+        flex-basis: 85% !important;
+    }
+}
