@@ -321,49 +321,170 @@ h2 {
   margin-bottom: 5px;
 }
 
-.feature-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  border-top: 1px solid #d4d6d3;
+
+
+.specialties {
+  background: var(--paper);
+  overflow: hidden;
 }
 
-.feature-card {
-  min-height: 255px;
-  padding: 28px 34px 20px 0;
-  position: relative;
-  border-right: 1px solid #d4d6d3;
+.specialties .section-heading {
+  display: block;
+  max-width: 680px;
+  margin-bottom: 42px;
 }
 
-.feature-card + .feature-card {
-  padding-left: 34px;
+.specialties .section-heading h2 {
+  margin-bottom: 20px;
 }
 
-.feature-card:last-child {
-  border-right: 0;
+.specialties .section-heading h2 em {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
 }
 
-.feature-number {
-  font-size: 9px;
-  letter-spacing: 1.5px;
-  color: #858b8c;
-}
-
-.feature-icon {
-  font: 30px var(--serif);
-  color: #777f80;
-  margin: 31px 0 18px;
-}
-
-.feature-card h3 {
-  font: 600 17px "Manrope", sans-serif;
-  margin-bottom: 11px;
-}
-
-.feature-card p {
-  max-width: 290px;
+.specialties-intro {
+  max-width: 540px;
   color: var(--muted);
-  font-size: 12px;
+  font-size: 13px;
   line-height: 1.9;
+  margin: 22px 0 0;
+}
+
+.specialties-carousel {
+  width: 100%;
+}
+
+.specialties-track {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 5px 2px 20px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.specialties-track::-webkit-scrollbar {
+  display: none;
+}
+
+.specialty-card {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 0;
+  min-height: 265px;
+  display: flex;
+  flex-direction: column;
+  background: var(--white);
+  border: 1px solid #eceeec;
+  border-radius: 18px;
+  padding: 30px;
+  scroll-snap-align: start;
+  transition: transform .3s ease, box-shadow .3s ease;
+}
+
+.specialty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 30px rgba(30, 40, 40, .06);
+}
+
+.specialty-number {
+  color: #a0a6a5;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.specialty-icon {
+  display: block;
+  color: #929b99;
+  font-size: 28px;
+  line-height: 1;
+  margin: 30px 0 20px;
+}
+
+.specialty-card h3 {
+  font-family: "Manrope", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #343b3c;
+  margin: 0 0 12px;
+}
+
+.specialty-card p {
+  color: #858b8c;
+  font-size: 12px;
+  line-height: 1.8;
+  margin: 0;
+}
+
+.specialties-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  margin-top: 22px;
+}
+
+.specialties-controls p {
+  color: #858b8c;
+  font-size: 11px;
+  line-height: 1.7;
+  margin: 0;
+}
+
+.carousel-arrows {
+  display: flex;
+  gap: 10px;
+}
+
+.carousel-arrows button {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #dfe2df;
+  border-radius: 50%;
+  background: #fff;
+  color: #505959;
+  font-family: inherit;
+  font-size: 19px;
+  cursor: pointer;
+  transition: background .3s ease, color .3s ease, border-color .3s ease;
+}
+
+.carousel-arrows button:hover {
+  background: var(--dark);
+  color: #fff;
+  border-color: var(--dark);
+}
+
+@media (max-width: 900px) {
+  .specialty-card {
+    flex-basis: calc((100% - 18px) / 2);
+  }
+}
+
+@media (max-width: 600px) {
+  .specialties .section-heading {
+    margin-bottom: 30px;
+  }
+
+  .specialty-card {
+    flex: 0 0 85%;
+    min-height: 245px;
+    padding: 25px;
+  }
+
+  .specialties-controls {
+    align-items: flex-start;
+  }
+
+  .specialties-controls p {
+    max-width: 180px;
+  }
 }
 
 .technology {
@@ -705,4 +826,73 @@ h2 {
     order: 3;
     width: 100%;
   }
+}
+/* TESTE E REFORÇO DO CARROSSEL */
+
+.specialties-carousel {
+  display: block !important;
+  width: 100% !important;
+  overflow: hidden;
+}
+
+.specialties-track {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  width: 100% !important;
+  overflow-x: auto !important;
+  gap: 18px !important;
+}
+
+.specialties-track .specialty-card {
+  display: flex !important;
+  flex: 0 0 calc((100% - 36px) / 3) !important;
+  min-width: 0 !important;
+}
+
+@media (max-width: 900px) {
+  .specialties-track .specialty-card {
+    flex-basis: calc((100% - 18px) / 2) !important;
+  }
+}
+
+@media (max-width: 600px) {
+  .specialties-track .specialty-card {
+    flex-basis: 85% !important;
+  }
+}
+
+/* CORREÇÃO DO CARROSSEL DE ESPECIALIDADES */
+
+#especialidades .specialties-track {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 18px;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    width: 100%;
+    padding: 20px 0 30px;
+}
+
+#especialidades .specialty-card {
+    display: block;
+    flex: 0 0 calc((100% - 36px) / 3) !important;
+    min-width: 0;
+    padding: 28px;
+    border: 1px solid #dedede;
+    border-radius: 16px;
+    background: #fff;
+    scroll-snap-align: start;
+}
+
+@media (max-width: 900px) {
+    #especialidades .specialty-card {
+        flex-basis: calc((100% - 18px) / 2) !important;
+    }
+}
+
+@media (max-width: 600px) {
+    #especialidades .specialty-card {
+        flex-basis: 85% !important;
+    }
 }

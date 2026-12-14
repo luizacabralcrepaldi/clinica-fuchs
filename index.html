@@ -13,7 +13,7 @@
 
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-  <link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
   <script src="script.js" defer></script>
 </head>
 
@@ -131,95 +131,83 @@
 
     <!-- ESPECIALIDADES -->
 
-    <section class="specialties section-pad" id="especialidades">
 
-      <div class="container">
 
-        <div class="section-heading">
+<section class="specialties section-pad" id="especialidades">
+  <div class="section-heading">
+    <p class="eyebrow">NOSSAS ESPECIALIDADES</p>
+    <h2>Cuidado completo<br><em>para o seu sorriso.</em></h2>
+    <p class="specialties-intro">
+      Diferentes especialidades odontológicas reunidas em um só lugar,
+      com profissionais preparados para cuidar de cada etapa do seu sorriso.
+    </p>
+  </div>
 
-          <div>
-            <p class="eyebrow">ESPECIALIDADES E TRATAMENTOS</p>
+  <div class="specialties-carousel">
+    <div class="specialties-track" id="specialties-track">
 
-            <h2>
-              Cuidado completo<br>
-              <em>para o seu sorriso.</em>
-            </h2>
-          </div>
+      <article class="specialty-card">
+        <span class="specialty-number">01 / 07</span>
+        <span class="specialty-icon">✳</span>
+        <h3>Clínica Geral e Prevenção</h3>
+        <p>Avaliações, limpezas, restaurações e cuidados preventivos.</p>
+      </article>
 
-          <p class="section-description">
-            Diferentes especialidades odontológicas reunidas em um só lugar, com profissionais preparados para cuidar de cada etapa do seu sorriso.
-          </p>
+      <article class="specialty-card">
+        <span class="specialty-number">02 / 07</span>
+        <span class="specialty-icon">✧</span>
+        <h3>Odontologia Estética</h3>
+        <p>Clareamento dental, facetas e procedimentos estéticos do sorriso.</p>
+      </article>
 
-        </div>
+      <article class="specialty-card">
+        <span class="specialty-number">03 / 07</span>
+        <span class="specialty-icon">◇</span>
+        <h3>Implantodontia</h3>
+        <p>Implantes dentários e tratamentos de reabilitação oral.</p>
+      </article>
 
-        <div class="specialty-grid">
+      <article class="specialty-card">
+        <span class="specialty-number">04 / 07</span>
+        <span class="specialty-icon">⌁</span>
+        <h3>Ortodontia</h3>
+        <p>Tratamentos para alinhamento e correção da posição dos dentes.</p>
+      </article>
 
-          <article class="specialty-card">
-            <span class="specialty-number">01</span>
-            <span class="specialty-icon">✳</span>
-            <h3>Clínica Geral e Prevenção</h3>
-            <p>Avaliações, limpezas, restaurações e cuidados preventivos.</p>
-          </article>
+      <article class="specialty-card">
+        <span class="specialty-number">05 / 07</span>
+        <span class="specialty-icon">＋</span>
+        <h3>Endodontia</h3>
+        <p>Tratamentos de canal e cuidados com a estrutura interna dos dentes.</p>
+      </article>
 
-          <article class="specialty-card">
-            <span class="specialty-number">02</span>
-            <span class="specialty-icon">✧</span>
-            <h3>Odontologia Estética</h3>
-            <p>Clareamento dental, facetas e procedimentos estéticos do sorriso.</p>
-          </article>
+      <article class="specialty-card">
+        <span class="specialty-number">06 / 07</span>
+        <span class="specialty-icon">◎</span>
+        <h3>Periodontia</h3>
+        <p>Cuidados e tratamentos relacionados à saúde da gengiva.</p>
+      </article>
 
-          <article class="specialty-card">
-            <span class="specialty-number">03</span>
-            <span class="specialty-icon">◇</span>
-            <h3>Implantodontia</h3>
-            <p>Implantes dentários e tratamentos de reabilitação oral.</p>
-          </article>
+      <article class="specialty-card">
+        <span class="specialty-number">07 / 07</span>
+        <span class="specialty-icon">✣</span>
+        <h3>Cirurgia Odontológica</h3>
+        <p>Procedimentos cirúrgicos e cuidados especializados.</p>
+      </article>
 
-          <article class="specialty-card">
-            <span class="specialty-number">04</span>
-            <span class="specialty-icon">⌁</span>
-            <h3>Ortodontia</h3>
-            <p>Tratamentos para alinhamento e correção da posição dos dentes.</p>
-          </article>
+    </div>
 
-          <article class="specialty-card">
-            <span class="specialty-number">05</span>
-            <span class="specialty-icon">＋</span>
-            <h3>Endodontia</h3>
-            <p>Tratamentos de canal e cuidados com a estrutura interna dos dentes.</p>
-          </article>
+    <div class="specialties-controls">
+      <p>Deslize para conhecer nossas especialidades</p>
 
-          <article class="specialty-card">
-            <span class="specialty-number">06</span>
-            <span class="specialty-icon">◎</span>
-            <h3>Periodontia</h3>
-            <p>Cuidados e tratamentos relacionados à saúde da gengiva.</p>
-          </article>
-
-          <article class="specialty-card">
-            <span class="specialty-number">07</span>
-            <span class="specialty-icon">✣</span>
-            <h3>Cirurgia Odontológica</h3>
-            <p>Procedimentos cirúrgicos e cuidados especializados.</p>
-          </article>
-
-        </div>
-
-        <div class="specialty-footer">
-
-          <p>
-            Um cuidado completo, com diferentes especialidades em um só lugar.
-          </p>
-
-          <a href="#" data-whatsapp class="button button-dark">
-            Agende sua avaliação <span>↗</span>
-          </a>
-
-        </div>
-
+      <div class="carousel-arrows">
+        <button type="button" id="specialties-prev" aria-label="Especialidade anterior">←</button>
+        <button type="button" id="specialties-next" aria-label="Próxima especialidade">→</button>
       </div>
+    </div>
+  </div>
+</section>
 
-    </section>
 
 
     <!-- DIFERENCIAIS -->
@@ -522,4 +510,4 @@
 
 </body>
 </html>
-<!-- teste git --><!-- teste git -->
+
