@@ -122,3 +122,73 @@ if (specialtiesTrack) {
 
     startAutoplay();
 }
+
+/* =================================
+   CARROSSEL AUTOMÁTICO DA ESTRUTURA
+================================= */
+
+const galleryTrack = document.getElementById("gallery-track");
+
+if (galleryTrack) {
+    let galleryInterval;
+    let galleryPaused = false;
+
+    const getGalleryScrollAmount = () => {
+        const card = galleryTrack.querySelector(".gallery-card");
+        if (!card) return 0;
+
+        const styles = window.getComputedStyle(galleryTrack);
+        const gap = parseFloat(styles.columnGap) || 20;
+
+        return card.getBoundingClientRect().width + gap;
+    };
+
+    const moveGallery = () => {
+        if (galleryPaused) return;
+
+        const amount = getGalleryScrollAmount();
+        if (!amount) return;
+
+        const maxScroll =
+            galleryTrack.scrollWidth - galleryTrack.clientWidth;
+
+        if (galleryTrack.scrollLeft >= maxScroll - 5) {
+            galleryTrack.scrollTo({
+                left: 0,
+                behavior: "smooth"
+            });
+        } else {
+            galleryTrack.scrollBy({
+                left: amount,
+                behavior: "smooth"
+            });
+        }
+    };
+
+    const startGallery = () => {
+        clearInterval(galleryInterval);
+        galleryInterval = setInterval(moveGallery, 3500);
+    };
+
+    const stopGallery = () => {
+        clearInterval(galleryInterval);
+    };
+
+    galleryTrack.addEventListener("mouseenter", () => {
+        galleryPaused = true;
+        stopGallery();
+    });
+
+    galleryTrack.addEventListener("mouseleave", () => {
+        galleryPaused = false;
+        startGallery();
+    });
+
+    galleryTrack.addEventListener("touchstart", stopGallery);
+
+    galleryTrack.addEventListener("touchend", () => {
+        startGallery();
+    });
+
+    startGallery();
+}
