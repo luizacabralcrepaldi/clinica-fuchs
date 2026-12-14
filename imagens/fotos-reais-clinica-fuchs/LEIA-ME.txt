@@ -1,0 +1,13 @@
+CLÍNICA FUCHS — FOTOS REAIS
+
+Coloque a pasta "imagens" na mesma pasta do index.html.
+
+Mapeamento sugerido:
+- recepcao-principal.jpg: imagem de destaque (hero)
+- consultorio-1.jpg: imagem da seção Tecnologia (foto do consultório; não representa o scanner)
+- recepcao-espera.jpg, sala-cirurgia.jpg, consultorio-3.jpg,
+  sala-pos-operatorio.jpg, laboratorio-protese.jpg, escritorio.jpg,
+  fachada.jpg: galeria da estrutura.
+
+No HTML, use os caminhos relativos começando por imagens/.
+As fotos foram mantidas originais; não foram retocadas.
