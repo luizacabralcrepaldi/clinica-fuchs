@@ -4,8 +4,8 @@
 ========================================= */
 
 const CONFIG = {
-  whatsapp: "5511999999999",
-  mensagem: "Olá! Gostaria de mais informações sobre os atendimentos da Clínica Fuchs.",
+  whatsapp: "5511951752731",
+  mensagem: "Olá! Gostaria de conhecer a Clínica Fuchs.",
   instagram: "https://www.instagram.com/clinicafuchs/"
 };
 
